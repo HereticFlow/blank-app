@@ -8,7 +8,7 @@ Native Expo / React Native application for iOS and Android.
 - Capture photos into app-managed storage; include up to 20 photos in generated intervention PDF reports.
 - Build quote/invoice preparation PDFs with detailed line items, quantities, unit prices, VAT rates and calculated totals.
 - Record a client meeting after the user confirms that participants were informed and consented; audio is copied into app document storage and linked to a worksite.
-- Share generated PDFs and saved audio files.
+- Play back saved meeting recordings locally, pause playback, and share saved audio files.
 
 ## Meeting AI status
 The mobile recorder is implemented as local audio capture only. Speech transcription, AI meeting summaries, task extraction and quote drafting are NOT connected yet. The recording screen labels this clearly; no fake AI output is generated. The intended next stage is an authenticated upload/transcription/structured-extraction API with explicit human review before writing changes into client, worksite or quote records.
@@ -17,7 +17,7 @@ The mobile recorder is implemented as local audio capture only. Speech transcrip
 ```bash
 cd chantierflow
 npm install
-npx expo install --fix
+npx expo install --check
 npx expo start
 ``
 
