@@ -79,12 +79,12 @@ export default function Meetings(){
  }
  async function share(r:any){try{await Sharing.shareAsync(r.audio_uri,{dialogTitle:'Partager l’enregistrement'});}catch(e){Alert.alert('Partage impossible',String(e));}}
  return <Page title="Rendez-vous" subtitle="Enregistrez une réunion client, puis transformez-la en compte rendu exploitable.">
-  <Card><H>Mode de capture</H><View style={{flexDirection:"row",gap:8}}><View style={{flex:1}}><Btn title="Réunion client" light={recordingMode!=="meeting"} onPress={()=>setRecordingMode("meeting")}/></View><View style={{flex:1}}><Btn title="Note vocale rapide" light={recordingMode!=="voice"} onPress={()=>setRecordingMode("voice")}/></View></View></Card>
+  <Card><H>Mode de capture</H><View style={{flexDirection:"row",gap:8}}><View style={{flex:1}}><Btn title="Réunion client" light={recordingMode!=="meeting"} disabled={recState.isRecording} onPress={()=>setRecordingMode("meeting")}/></View><View style={{flex:1}}><Btn title="Note vocale rapide" light={recordingMode!=="voice"} disabled={recState.isRecording} onPress={()=>setRecordingMode("voice")}/></View></View></Card>
   {recordingMode==="meeting"?<Card><H>1. Associer au chantier</H>{jobs.map(j=><Btn key={j.id} title={(chosen===j.id?'✓ ':'')+j.title} light onPress={()=>setChosen(j.id)}/>)}
    {!jobs.length?<Text style={{color:colors.muted}}>Créez d’abord un chantier dans l’onglet Chantiers.</Text>:null}
    <Input value={title} onChangeText={setTitle} placeholder="Objet : visite technique, diagnostic, devis…"/>
    <Input value={participant} onChangeText={setParticipant} placeholder="Nom du client / participant (facultatif)"/>
-  </Card>:<Card><H>1. Note vocale</H><Text style={{color:colors.muted}}>Enregistrez une idée, une mesure ou un rappel personnel. Le chantier est facultatif.</Text>{jobs.map(j=><Btn key={j.id} title={(chosen===j.id?"✓ ":"")+j.title} light onPress={()=>setChosen(j.id)}/>)}</Card>}
+  </Card>:<Card><H>1. Note vocale</H><Text style={{color:colors.muted}}>Enregistrez une idée, une mesure ou un rappel personnel. Le chantier est facultatif.</Text><Input value={title} onChangeText={setTitle} placeholder="Titre : mesure, rappel, idée…"/><Btn title="Sans chantier" light onPress={()=>setChosen("")}/>{jobs.map(j=><Btn key={j.id} title={(chosen===j.id?"✓ ":"")+j.title} light onPress={()=>setChosen(j.id)}/>)}</Card>}
   <Card><H>2. Enregistrement audio</H>
    <Text style={{color:colors.muted}}>L’enregistrement démarre uniquement après votre action. En mode réunion, informez les personnes présentes et recueillez leur accord. La note vocale rapide est destinée à votre propre mémo.</Text>
    {recordingMode==='meeting'?<View style={{flexDirection:'row',alignItems:'center',gap:10,marginVertical:12}}><Switch value={consent} onValueChange={setConsent} disabled={recState.isRecording}/><Text style={{color:colors.ink,flex:1}}>J’ai informé les participants et obtenu leur accord.</Text></View>:null}
