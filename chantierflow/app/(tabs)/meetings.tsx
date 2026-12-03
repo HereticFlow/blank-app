@@ -45,13 +45,14 @@ export default function Meetings(){
    if(!recState.isRecording)return;
    setSaving(true);
    try{
+     const finalDuration=recState.durationMillis;
      await recorder.stop();
      const source=recorder.uri;
      if(!source)throw new Error('Le fichier audio n’a pas été créé.');
      const ext=source.split('.').pop()?.split('?')[0]||'m4a';
      const target=FS.documentDirectory+'meeting-'+id()+'.'+ext;
      await FS.copyAsync({from:source,to:target});
-     await db.runAsync('INSERT INTO recordings(id,job_id,title,participant,audio_uri,duration_ms,consent_confirmed,ai_status,created_at) VALUES(?,?,?,?,?,?,?,?,?)',id(),chosen,title.trim(),participant.trim(),target,recState.durationMillis,1,'À analyser (IA non connectée)',stamp());
+     await db.runAsync('INSERT INTO recordings(id,job_id,title,participant,audio_uri,duration_ms,consent_confirmed,ai_status,created_at) VALUES(?,?,?,?,?,?,?,?,?)',id(),chosen,title.trim(),participant.trim(),target,finalDuration,1,'À analyser (IA non connectée)',stamp());
      setTitle('');setParticipant('');setConsent(false);
      await load();
      Alert.alert('Enregistrement sauvegardé','Le fichier audio est conservé sur ce téléphone. La transcription et l’analyse IA seront lancées lorsque le service IA sera connecté.');
