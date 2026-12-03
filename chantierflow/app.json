@@ -13,17 +13,23 @@
     },
     "android": {
       "package": "be.hereticflow.chantierflow",
-      "permissions": ["CAMERA"]
+      "permissions": [
+        "CAMERA"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
       "expo-image-picker",
-      ["expo-audio", {
-        "microphonePermission": "ChantierFlow utilise le microphone pour enregistrer les rendez-vous avec l’accord des participants.",
-        "enableBackgroundRecording": true
-      }]
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "ChantierFlow utilise le microphone pour enregistrer les rendez-vous avec l’accord des participants."
+        }
+      ]
     ],
-    "experiments": {"typedRoutes": true}
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }
