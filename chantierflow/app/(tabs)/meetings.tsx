@@ -2,7 +2,7 @@ import { useCallback,useEffect,useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { Alert,Text,View,Switch } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
-import { AudioModule,RecordingPresets,setAudioModeAsync,useAudioRecorder,useAudioRecorderState } from 'expo-audio';
+import { AudioModule,RecordingPresets,setAudioModeAsync,useAudioRecorder,useAudioRecorderState,useAudioPlayer,useAudioPlayerStatus } from 'expo-audio';
 import * as FS from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { Page,Card,Input,Btn,H } from '../../lib/ui';
@@ -14,6 +14,9 @@ const duration=(ms:number)=>{const s=Math.floor(ms/1000);return String(Math.floo
 export default function Meetings(){
  const db=useSQLiteContext();
  const recorder=useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+ const player=useAudioPlayer(null,{updateInterval:500});
+ const playerStatus=useAudioPlayerStatus(player);
+ const [playingId,setPlayingId]=useState('');
  const recState=useAudioRecorderState(recorder);
  const [jobs,setJobs]=useState<any[]>([]);
  const [records,setRecords]=useState<any[]>([]);
@@ -59,6 +62,14 @@ export default function Meetings(){
    }catch(e){Alert.alert('Erreur de sauvegarde',String(e));}
    finally{setSaving(false);}
  }
+ async function togglePlayback(r:any){
+   try{
+     if(playingId===r.id&&playerStatus.playing){player.pause();return;}
+     if(playingId!==r.id){player.pause();player.replace(r.audio_uri);setPlayingId(r.id);}
+     if(playingId===r.id&&playerStatus.currentTime>=playerStatus.duration&&playerStatus.duration>0)await player.seekTo(0);
+     player.play();
+   }catch(e){Alert.alert('Lecture impossible',String(e));}
+ }
  async function share(r:any){try{await Sharing.shareAsync(r.audio_uri,{dialogTitle:'Partager l’enregistrement'});}catch(e){Alert.alert('Partage impossible',String(e));}}
  return <Page title="Rendez-vous" subtitle="Enregistrez une réunion client, puis transformez-la en compte rendu exploitable.">
   <Card><H>1. Associer au chantier</H>{jobs.map(j=><Btn key={j.id} title={(chosen===j.id?'✓ ':'')+j.title} light onPress={()=>setChosen(j.id)}/>)}
@@ -82,6 +93,6 @@ export default function Meetings(){
    <Text style={{color:colors.ink}}>• Pré-remplissage du dossier client, chantier et devis, après validation humaine</Text>
    <Text style={{color:colors.muted,marginTop:8}}>État actuel : capture audio locale uniquement. La transcription et l’analyse IA ne sont pas encore connectées ; aucune analyse n’est simulée.</Text>
   </Card>
-  {records.map(r=><Card key={r.id}><Text style={{fontWeight:'800',color:colors.ink}}>{r.title}</Text><Text style={{color:colors.muted}}>{r.job_title} · {duration(r.duration_ms)} · {new Date(r.created_at).toLocaleString('fr-BE')}</Text><Text style={{color:colors.muted}}>Analyse : {r.ai_status}</Text><Btn title="Partager le fichier audio" light onPress={()=>share(r)}/></Card>)}
+  {records.map(r=><Card key={r.id}><Text style={{fontWeight:'800',color:colors.ink}}>{r.title}</Text><Text style={{color:colors.muted}}>{r.job_title} · {duration(r.duration_ms)} · {new Date(r.created_at).toLocaleString('fr-BE')}</Text><Text style={{color:colors.muted}}>Analyse : {r.ai_status}</Text><Btn title={playingId===r.id&&playerStatus.playing?'Ⅱ Mettre en pause':'▶ Écouter l’enregistrement'} light onPress={()=>togglePlayback(r)}/><Btn title="Partager le fichier audio" light onPress={()=>share(r)}/></Card>)}
  </Page>;
 }
