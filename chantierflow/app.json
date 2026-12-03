@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "ChantierFlow",
+    "slug": "chantierflow",
+    "scheme": "chantierflow",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "be.hereticflow.chantierflow",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Photographier les travaux et justificatifs.",
+        "NSPhotoLibraryUsageDescription": "Joindre des photos aux interventions."
+      }
+    },
+    "android": {
+      "package": "be.hereticflow.chantierflow",
+      "permissions": [
+        "CAMERA"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#F3F5F1"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-image-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
