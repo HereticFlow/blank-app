@@ -17,6 +17,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx expo install --fix
+      - run: npx expo install --check
       - run: npm run typecheck
       - run: npm run export
