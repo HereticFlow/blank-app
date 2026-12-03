@@ -1,0 +1,23 @@
+name: ChantierFlow mobile validation
+on:
+  push:
+    paths:
+      - "chantierflow/**"
+      - ".github/workflows/chantierflow-mobile.yml"
+  workflow_dispatch:
+jobs:
+  expo-export:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chantierflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: chantierflow/package-lock.json
+      - run: npm install
+      - run: npx expo install --fix
+      - run: npx expo export --platform all
