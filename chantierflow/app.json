@@ -9,28 +9,21 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "be.hereticflow.chantierflow",
-      "infoPlist": {
-        "NSCameraUsageDescription": "Photographier les travaux et justificatifs.",
-        "NSPhotoLibraryUsageDescription": "Joindre des photos aux interventions."
-      }
+      "bundleIdentifier": "be.hereticflow.chantierflow"
     },
     "android": {
       "package": "be.hereticflow.chantierflow",
-      "permissions": [
-        "CAMERA"
-      ],
-      "adaptiveIcon": {
-        "backgroundColor": "#F3F5F1"
-      }
+      "permissions": ["CAMERA"]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-image-picker"
+      "expo-image-picker",
+      ["expo-audio", {
+        "microphonePermission": "ChantierFlow utilise le microphone pour enregistrer les rendez-vous avec l’accord des participants.",
+        "enableBackgroundRecording": true
+      }]
     ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    "experiments": {"typedRoutes": true}
   }
 }
